@@ -8,10 +8,17 @@ async function ensureTestElderlyId(): Promise<number> {
   try {
     const pool = await getPool();
     const [rows] = await pool.execute<RowDataPacket[]>(
-      "SELECT id FROM users WHERE line_user_id = 'test_elderly_01' LIMIT 1"
+      "SELECT id, role, is_active FROM users WHERE line_user_id = 'test_elderly_01' LIMIT 1"
     );
     if (rows.length > 0) {
-      return Number(rows[0].id);
+      const id = Number(rows[0].id);
+      if (rows[0].role !== "elderly" || Number(rows[0].is_active) !== 1) {
+        await pool.execute(
+          "UPDATE users SET role = 'elderly', is_active = 1, is_onboarded = 1 WHERE id = ?",
+          [id]
+        );
+      }
+      return id;
     }
 
     const [ins] = await pool.execute<ResultSetHeader>(

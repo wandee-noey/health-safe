@@ -7,6 +7,8 @@ import {
   HeartHandshake,
   MessageCircle,
   ShieldCheck,
+  UserCheck,
+  Users,
 } from "lucide-react";
 
 function LoginContent() {
@@ -60,13 +62,33 @@ function LoginContent() {
             + เพิ่มเพื่อน LINE Official Account: Healthy Self (@160gslde)
           </a>
 
-          <div className="pt-2 border-t border-slate-100">
-            <a
-              href="/api/auth/test-elderly"
-              className="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#11241d] text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
-            >
-              เข้าใช้งานบัญชีทดสอบผู้สูงอายุ (คุณยายสมศรี • รหัส 884920)
-            </a>
+          <div className="pt-3 border-t border-slate-100 space-y-2">
+            <div className="text-[11px] font-semibold text-slate-400 text-center">
+              บัญชีทดสอบสำหรับตรวจงาน (ไม่ต้องล็อกอิน LINE)
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              <a
+                href="/api/auth/test-elderly"
+                className="py-3 px-3 rounded-xl bg-slate-100 hover:bg-emerald-50 hover:border-emerald-200 border border-transparent text-[#11241d] text-xs font-semibold flex flex-col items-center justify-center gap-1 text-center transition-colors"
+              >
+                <UserCheck className="w-4 h-4 text-emerald-600" />
+                <span>ทดสอบผู้สูงอายุ</span>
+                <span className="text-[10px] font-normal text-slate-500">
+                  คุณยายสมศรี • 884920
+                </span>
+              </a>
+
+              <a
+                href="/api/auth/test-caregiver"
+                className="py-3 px-3 rounded-xl bg-slate-100 hover:bg-sky-50 hover:border-sky-200 border border-transparent text-[#11241d] text-xs font-semibold flex flex-col items-center justify-center gap-1 text-center transition-colors"
+              >
+                <Users className="w-4 h-4 text-sky-600" />
+                <span>ทดสอบลูกหลาน</span>
+                <span className="text-[10px] font-normal text-slate-500">
+                  พิมพ์ชนก • ผู้ดูแล
+                </span>
+              </a>
+            </div>
           </div>
         </div>
 
