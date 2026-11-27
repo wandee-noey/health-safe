@@ -226,8 +226,6 @@ export async function getPool(): Promise<Pool> {
     await resetDbPool();
   }
 
-  await ensureDbReady();
-
   if (!globalThis.__hsMysqlPool) {
     const pool = mysql.createPool({
       host: cfg.host,
@@ -250,6 +248,16 @@ export async function getPool(): Promise<Pool> {
     globalThis.__hsMysqlPool = pool;
     globalThis.__hsPoolConfigKey = key;
   }
+
+  if (globalThis.__hsDbInitKey !== key) {
+    try {
+      await globalThis.__hsMysqlPool.query("SELECT 1 FROM users LIMIT 1");
+      globalThis.__hsDbInitKey = key;
+    } catch {
+      await ensureDbReady();
+    }
+  }
+
   return globalThis.__hsMysqlPool;
 }
 

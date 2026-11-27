@@ -151,6 +151,9 @@ export async function POST(request: NextRequest) {
   try {
     const payload = JSON.parse(rawBody) as { events?: LineWebhookEvent[] };
     const events = payload.events || [];
+    if (events.length === 0) {
+      return NextResponse.json({ ok: true });
+    }
     const pool = await getPool();
     const appUrl = getEnv("NEXT_PUBLIC_APP_URL", request.nextUrl.origin);
 
